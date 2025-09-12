@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,6 +36,7 @@ public class RouteController {
 	 * @apiNote : Add Route
 	 */
 	@PostMapping("/create")
+	@PreAuthorize("hasAuthority('Administrator')")
 	public ResponseEntity<Routedto> createRoute(@RequestBody Routedto routedto){
 		Routedto route = routeservice.createRoute(routedto);
 		
@@ -46,6 +48,7 @@ public class RouteController {
 	 * @apiNote : Delete Route by id
 	 */
 	@DeleteMapping("/delete")
+	@PreAuthorize("hasAuthority('Administrator')")
 	public ResponseEntity<String> deleteRoute(@RequestParam("rid") Long routeid){
 		String deleteRoute = routeservice.deleteRoute(routeid);
 		
@@ -59,6 +62,7 @@ public class RouteController {
 	 */
 	
 	@GetMapping("/getAll")
+	@PreAuthorize("hasAuthority('customer') or hasAuthority('Administrator')")
 	public ResponseEntity<List<Routedto>> getAllRoute(){
 		List<Routedto> allRoute = routeservice.getAllRoute();
 		
@@ -70,6 +74,7 @@ public class RouteController {
 	 */
 	
 	@GetMapping("/getroute/{bookingId}")//here bookingid is userid
+	@PreAuthorize("hasAuthority('customer') or hasAuthority('Administrator')")
 	public ResponseEntity<Routedto> getroute(@PathVariable("bookingId")Long bookingId){
 		Routedto getroute = routeservice.getroute(bookingId);
 		return new ResponseEntity<Routedto>(getroute,HttpStatus.OK);
@@ -81,6 +86,7 @@ public class RouteController {
 	 * @apiNote : Modify Route
 	 */
 	@PutMapping("/update")
+	@PreAuthorize("hasAuthority('Administrator')")
 	public ResponseEntity<Routedto>updateRoute(@RequestParam("id") Long routeid,@RequestBody Routedto routedto){
 		Routedto updateRoute = routeservice.updateRoute(routeid,routedto);
 		return new ResponseEntity<Routedto>(updateRoute,HttpStatus.OK);
